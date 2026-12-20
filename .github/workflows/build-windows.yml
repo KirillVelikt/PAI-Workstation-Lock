@@ -6,6 +6,9 @@ on:
     paths:
       - 'lock_app.py'
       - 'settings.json'
+      - 'README_RU.md'
+      - 'set_password.py'
+      - 'change_password.bat'
       - 'requirements-build.txt'
       - '.github/workflows/build-windows.yml'
 
@@ -28,6 +31,8 @@ jobs:
         run: |
           Copy-Item settings.json dist/settings.json
           Copy-Item README_RU.md dist/README_RU.md
+          Copy-Item set_password.py dist/set_password.py
+          Copy-Item change_password.bat dist/change_password.bat
       - name: Upload Windows build
         uses: actions/upload-artifact@v4
         with:
